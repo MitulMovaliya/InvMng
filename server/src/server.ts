@@ -13,7 +13,7 @@ import routes from "./routes";
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT: number = Number(process.env.PORT) || 5000;
 const NODE_ENV = process.env.NODE_ENV || "development";
 
 // Trust proxy for rate limiting behind reverse proxy
@@ -127,7 +127,7 @@ const gracefulShutdown = (signal: string) => {
 const server = createServer(app);
 
 // Start server
-server.listen(PORT, () => {
+server.listen(PORT, "127.0.0.1", () => {
   console.log(`⚡ Server running on http://localhost:${PORT}`);
   console.log(`Environment: ${NODE_ENV}`);
   console.log(`CORS enabled for: ${allowedOrigins.join(", ")}`);
