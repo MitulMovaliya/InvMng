@@ -3,7 +3,6 @@ import cors from "cors";
 import dotenv from "dotenv";
 import helmet from "helmet";
 import compression from "compression";
-import rateLimit from "express-rate-limit";
 import morgan from "morgan";
 import { createServer } from "http";
 import { health, root, sendError } from "./middleware/globalController";
@@ -36,18 +35,6 @@ if (NODE_ENV === "production") {
 } else {
   app.use(morgan("dev")); // Colored, concise logging in development
 }
-
-// Rate limiting
-const limiter = rateLimit({
-  windowMs: 900000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per windowMs
-  message: "Too many requests from this IP, please try again later.",
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-
-// Apply rate limiting to API routes
-app.use("/api/", limiter);
 
 // CORS middleware
 const allowedOrigins = process.env.FRONTEND_URL
