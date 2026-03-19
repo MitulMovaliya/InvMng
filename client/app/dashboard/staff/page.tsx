@@ -58,7 +58,7 @@ export default function StaffPage() {
         (s) =>
           s.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
           s.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          s.email.toLowerCase().includes(searchQuery.toLowerCase())
+          s.email.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
@@ -307,7 +307,7 @@ export default function StaffPage() {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
                         className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getRoleBadgeColor(
-                          member.role
+                          member.role,
                         )}`}
                       >
                         {member.role.replace("_", " ")}
@@ -341,7 +341,7 @@ export default function StaffPage() {
       {/* Add/Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md">
+          <div className="bg-primary-card border border-border-subtle rounded-lg p-6 w-full max-w-md shadow-xl">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-bold text-text-primary">
                 {editingStaff ? "Edit Staff Member" : "Add Staff Member"}
@@ -367,7 +367,7 @@ export default function StaffPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, firstName: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-border-subtle rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
+                    className="w-full px-3 py-2 border border-border-subtle bg-primary-elevated text-text-primary rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
                   />
                 </div>
                 <div>
@@ -381,7 +381,7 @@ export default function StaffPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, lastName: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-border-subtle rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
+                    className="w-full px-3 py-2 border border-border-subtle bg-primary-elevated text-text-primary rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
                   />
                 </div>
               </div>
@@ -398,7 +398,7 @@ export default function StaffPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-border-subtle rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent disabled:bg-gray-100"
+                  className="w-full px-3 py-2 border border-border-subtle bg-primary-elevated text-text-primary rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent disabled:bg-primary-bg disabled:text-text-secondary disabled:opacity-80"
                 />
               </div>
 
@@ -413,7 +413,7 @@ export default function StaffPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-border-subtle rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
+                  className="w-full px-3 py-2 border border-border-subtle bg-primary-elevated text-text-primary rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export default function StaffPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, role: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-border-subtle rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
+                  className="w-full px-3 py-2 border border-border-subtle bg-primary-elevated text-text-primary rounded-lg focus:ring-2 focus:ring-accent-orange focus:border-transparent"
                 >
                   <option value="CASHIER">Cashier</option>
                   <option value="STOCK_MANAGER">Stock Manager</option>
